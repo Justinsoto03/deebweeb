@@ -1,0 +1,414 @@
+:root {
+    --neon-green: #D6FF38;
+    --dark-bg: #111111;
+    --light-bg: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5%;
+    align-items: center;
+}
+
+.logo { font-weight: 900; font-size: 1.5rem; }
+.logo span { color: var(--neon-green); }
+
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { color: white; text-decoration: none; font-size: 0.9rem; }
+
+/* Hero Section - MODIFICADO PARA CENTRAR */
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrado vertical */
+    align-items: center;     /* Centrado horizontal */
+    text-align: center;      /* Alineación de texto central */
+    padding: 0 10%;
+    position: relative;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('tu-imagen-fondo.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: 5.5rem; /* Tamaño grande como la imagen */
+    line-height: 1.1;
+    max-width: 1000px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    background-color: var(--neon-green);
+    color: black;
+    padding: 5px 30px;
+    border-radius: 100px; /* Forma de píldora perfecta */
+    display: inline-block;
+    margin: 5px 0;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #cccccc;
+}
+
+.hero-arrow {
+    margin-top: 30px;
+    font-size: 2rem;
+    color: white;
+}
+
+/* Ticker Amarillento */
+.ticker {
+    background-color: var(--neon-green);
+    color: black;
+    padding: 15px 0;
+    display: flex;
+    overflow: hidden;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.ticker-item {
+    white-space: nowrap;
+    padding: 0 30px;
+}
+
+/* ... Resto de tu código de soluciones y servicios (se mantiene igual) ... */
+/* Services Grid */
+.services-section {
+    background-color: #f9f9e8; /* Color crema del fondo inferior */
+    color: black;
+    padding: 80px 10%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.service-card.dark {
+    background: var(--dark-bg);
+    color: white;
+}
+
+.service-card ul {
+    list-style: none;
+    margin-top: 20px;
+    color: #666;
+}
+
+.service-card.dark ul { color: #ccc; }
+
+.solutions-section {
+    background-color: #ffffff;
+    padding: 100px 10%;
+    color: #111;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    flex-grow: 1;
+}
+
+/* Los cuadritos negro y verde de la derecha */
+.squares-decorator {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+.square-neon { width: 30px; height: 30px; background: var(--neon-green); position: absolute; bottom: 0; left: 0; z-index: 1; }
+.square-black { width: 30px; height: 30px; background: #111; position: absolute; top: 0; right: 0; }
+
+/* Grid de imágenes y texto */
+.solutions-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 30px;
+    align-items: start;
+}
+
+.image-large img {
+    width: 100%;
+    border-radius: 20px;
+    filter: grayscale(100%); /* Efecto blanco y negro de la imagen */
+}
+
+.solution-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #555;
+    padding-top: 20px;
+}
+
+.image-small img {
+    width: 100%;
+    border-radius: 20px;
+    filter: grayscale(100%);
+}
+
+/* Estilo del Sello Circular (Badge) */
+.circular-badge-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.badge-circle {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    animation: rotateText 10s linear infinite;
+}
+
+.badge-circle svg {
+    width: 100%;
+    height: 100%;
+    fill: #111;
+    font-weight: bold;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.badge-circle path { fill: none; }
+
+.inner-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--neon-green);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+@keyframes rotateText {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Footer Styles */
+.main-footer {
+    background-color: var(--dark-bg);
+    color: white;
+    padding: 80px 10% 40px 10%;
+    border-top: 1px solid #333;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-brand p {
+    margin-top: 20px;
+    color: #888;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-around;
+}
+
+.link-group h4, .footer-newsletter h4 {
+    color: var(--neon-green);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.link-group ul {
+    list-style: none;
+}
+
+.link-group ul li {
+    margin-bottom: 12px;
+}
+
+.link-group ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 0.9rem;
+}
+
+.link-group ul li a:hover {
+    color: var(--neon-green);
+}
+
+.footer-newsletter p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.subscribe-box {
+    display: flex;
+    border-bottom: 2px solid #333;
+    padding-bottom: 5px;
+}
+
+.subscribe-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 10px 0;
+    width: 100%;
+    outline: none;
+}
+
+.subscribe-box button {
+    background: transparent;
+    border: none;
+    color: var(--neon-green);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.social-icons a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.social-icons a:hover {
+    color: var(--neon-green);
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-brand p { margin: 20px auto; }
+    .footer-links { margin: 40px 0; }
+    .footer-bottom { flex-direction: column; gap: 20px; }
+}
+/* Estilos para el Modal */
+.modal-container {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    color: white;
+    box-shadow: 0 0 30px rgba(0, 255, 150, 0.1);
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #666;
+}
+
+.tag {
+    background: #00ff96;
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.info-item h4 { color: #00ff96; margin-bottom: 5px; }
+
+.btn-primary-modal {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    background: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
